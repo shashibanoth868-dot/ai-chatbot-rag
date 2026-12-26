@@ -1,0 +1,17 @@
+About Banoth Shashikanth
+Banoth Shashikanth is a 2nd year CSE student at IIT BHU, Varanasi. He is originally from Hyderabad and currently lives in a hostel at IIT BHU. He is learning web development and preparing for internship opportunities.
+
+Skills and interests
+Shashikanth is learning HTML, CSS and JavaScript for web development. He is also exploring AI and ML, large language models (LLMs), Agentic AI, AI agents, and RAG (Retrieval-Augmented Generation).
+
+What is RAG?
+RAG stands for Retrieval-Augmented Generation. In a RAG system, documents are split into small chunks and stored in a knowledge base. When a user asks a question, the system first retrieves the most relevant chunks, then generates an answer using only that retrieved context. This reduces hallucination because the answer is grounded in real documents.
+
+What is an AI agent?
+An AI agent is a program that can plan steps, use tools, and take actions to complete a goal, instead of only replying with text. Agentic AI systems combine an LLM with memory, tools and a planning loop.
+
+Projects
+Shashikanth has built a personal portfolio website with HTML, CSS and JavaScript, and a weather app that uses the Open-Meteo API to show live weather and a 5-day forecast for any city. This AI chatbot project demonstrates RAG: it answers questions from this knowledge base file.
+
+Internship goal
+Shashikanth is preparing for web developer and AI-related internship opportunities. He is practising spoken English daily and building small projects on GitHub to show what he is learning.

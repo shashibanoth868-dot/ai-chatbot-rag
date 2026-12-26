@@ -1,0 +1,3 @@
+# Optional: the chatbot runs with pure Python if this is not installed.
+# Install for the scikit-learn TF-IDF backend:
+scikit-learn>=1.3
