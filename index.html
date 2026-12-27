@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AI Chatbot with RAG — a browser-based Retrieval-Augmented Generation chatbot by Banoth Shashikanth. TF-IDF retrieval over a knowledge base, answers with sources.">
+<meta name="theme-color" content="#211a12">
+<title>AI Chatbot with RAG — Banoth Shashikanth</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23211a12'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23f2b544' font-family='Georgia,serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <div>
+        <p class="brand-name">AI Chatbot with RAG</p>
+        <p class="brand-sub">by Banoth Shashikanth · IIT BHU</p>
+      </div>
+    </div>
+    <a class="header-link" href="https://github.com/shashibanoth868-dot/ai-chatbot-rag" target="_blank" rel="noopener">GitHub →</a>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="intro" aria-label="About this project">
+    <h1>Ask the knowledge base.<br><span>Answers come with sources.</span></h1>
+    <p class="lede">This chatbot uses <strong>RAG (Retrieval-Augmented Generation)</strong>: your question is matched against document chunks with TF-IDF retrieval, and the answer is taken from the most relevant chunk — never guessed.</p>
+    <p class="honest-note"><strong>Honest note:</strong> this live site runs extractive TF-IDF RAG fully in your browser — no API key and no LLM, so answers are quoted from the knowledge base. The Python version in this repo optionally supports LLM-generated answers with a key.</p>
+    <div class="status-row">
+      <span class="status-pill" id="kbStatus">Loading knowledge base…</span>
+      <span class="status-pill subtle">Nothing you type or upload leaves your browser</span>
+    </div>
+  </section>
+
+  <section class="chat-card" aria-label="Chat">
+    <div class="chat-head">
+      <h2>Chat</h2>
+      <button type="button" class="btn btn-ghost" id="clearChat">Clear chat</button>
+    </div>
+
+    <div class="suggestions" aria-label="Suggested questions">
+      <button type="button" class="chip" data-question="What is RAG?">What is RAG?</button>
+      <button type="button" class="chip" data-question="Where does Shashikanth study?">Where does Shashikanth study?</button>
+      <button type="button" class="chip" data-question="What skills is he learning?">What skills is he learning?</button>
+      <button type="button" class="chip" data-question="What is an AI agent?">What is an AI agent?</button>
+    </div>
+
+    <div class="messages" id="messages" aria-live="polite"></div>
+
+    <form class="composer" id="composer">
+      <label class="sr-only" for="questionInput">Your question</label>
+      <input id="questionInput" type="text" placeholder="Ask a question…" autocomplete="off" enterkeyhint="send">
+      <button type="submit" class="btn btn-primary" id="sendBtn">Ask</button>
+    </form>
+  </section>
+
+  <section class="kb-card" aria-label="Your own knowledge base">
+    <h2>Use your own knowledge base</h2>
+    <p>Upload a <strong>.txt</strong> file or paste text below, then ask questions from it. It stays in your browser — nothing is uploaded to a server.</p>
+    <div class="kb-actions">
+      <label class="btn btn-outline" for="fileInput">Upload .txt file</label>
+      <input class="sr-only" id="fileInput" type="file" accept=".txt,text/plain">
+      <button type="button" class="btn btn-ghost" id="resetKb">Reset to default</button>
+    </div>
+    <label class="kb-label" for="pasteInput">…or paste text here</label>
+    <textarea id="pasteInput" rows="5" placeholder="Paste your notes, a chapter, any text… then press “Use this text”."></textarea>
+    <button type="button" class="btn btn-primary" id="usePasted">Use this text</button>
+    <p class="kb-message" id="kbMessage" role="status"></p>
+  </section>
+
+  <section class="how-card" aria-label="How it works">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Chunking</strong> — the knowledge base is split into small overlapping chunks.</li>
+      <li><strong>TF-IDF retrieval</strong> — chunks are scored against your question with cosine similarity; the top 3 are retrieved.</li>
+      <li><strong>Grounded answer</strong> — the answer is quoted from the best chunk, with the retrieved sources and relevance scores shown below it.</li>
+      <li><strong>No guessing</strong> — if nothing relevant is found, the bot says it doesn't have that information.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Built by <strong>Banoth Shashikanth</strong>, 2nd year CSE at IIT BHU, while learning AI/ML, LLMs, Agentic AI and RAG.</p>
+    <p><a href="https://shashibanoth868-dot.github.io/portfolio-website/" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com/shashibanoth868-dot/ai-chatbot-rag" target="_blank" rel="noopener">Source on GitHub</a></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
